@@ -1,0 +1,1 @@
+{"description":"One funny line: the Wi-Fi router's excuse for dropping the connection.","license":"MIT","name":"wifi-excuse-one-liner","private":true,"scripts":{"start":"node --experimental-strip-types main.ts"},"type":"module","version":"1.0.0"}
