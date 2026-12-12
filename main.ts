@@ -27,12 +27,18 @@ function checkLine(line: string): void {
 
 function deliver(line: string): void {
   const target = "/output/entry.txt";
+  let written = false;
   try {
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, line + "\n", "utf8");
+    written = true;
   } catch {
+    written = false;
+  }
+  if (!written) {
     // Outside the grading sandbox /output may not be writable;
     // the line still goes to stdout so a human can read it.
+    console.error("note: /output/entry.txt not writable here, stdout only");
   }
   console.log(line);
 }
